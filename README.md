@@ -38,7 +38,7 @@ Marketing starting prices (unchanged):
 
 ## Short lead forms
 
-Every short form on the site posts to the same Netlify form as the 10-minute intake (`hellojoe-lead`) using a subset of its fields (`name`, `phone`, `context`, hidden `services`), so one notification rule covers all leads. The hidden `services` value says which page and form the message came from. Shared pieces live in `assets/hj-ai.css` and `assets/hj-lead.js`.
+Every short form on the site posts to the same Netlify form as the 10-minute intake (`hellojoe-lead`) and carries the same field names (unused ones as empty hidden inputs). Netlify keeps only one field list per form name, so every `hellojoe-lead` form must list the same fields or submissions lose data. One notification rule covers all leads. The hidden `services` value says which page and form the message came from. Shared pieces live in `assets/hj-ai.css` and `assets/hj-lead.js`.
 
 ## AI search files
 
