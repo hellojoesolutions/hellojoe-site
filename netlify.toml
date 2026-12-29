@@ -142,6 +142,174 @@
   to = "/website-traffic-no-leads.html"
   status = 200
 
+# --- AI consulting pages (Dec 2026) ---
+[[redirects]]
+  from = "/ai-consulting"
+  to = "/ai-consulting.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-automation"
+  to = "/ai-automation.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-agents"
+  to = "/ai-agents.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-training"
+  to = "/ai-training.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-search-visibility"
+  to = "/ai-search-visibility.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-for-medical-practices"
+  to = "/ai-for-medical-practices.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-for-law-firms"
+  to = "/ai-for-law-firms.html"
+  status = 200
+
+[[redirects]]
+  from = "/resources/what-can-ai-automate"
+  to = "/what-can-ai-automate.html"
+  status = 200
+
+[[redirects]]
+  from = "/what-can-ai-automate"
+  to = "/resources/what-can-ai-automate"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/what-can-ai-automate.html"
+  to = "/resources/what-can-ai-automate"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/resources/ai-receptionist-worth-it"
+  to = "/ai-receptionist-worth-it.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-receptionist-worth-it"
+  to = "/resources/ai-receptionist-worth-it"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-receptionist-worth-it.html"
+  to = "/resources/ai-receptionist-worth-it"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/resources/show-up-in-chatgpt"
+  to = "/show-up-in-chatgpt.html"
+  status = 200
+
+[[redirects]]
+  from = "/show-up-in-chatgpt"
+  to = "/resources/show-up-in-chatgpt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/show-up-in-chatgpt.html"
+  to = "/resources/show-up-in-chatgpt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/resources/how-to-choose-an-ai-consultant"
+  to = "/how-to-choose-an-ai-consultant.html"
+  status = 200
+
+[[redirects]]
+  from = "/how-to-choose-an-ai-consultant"
+  to = "/resources/how-to-choose-an-ai-consultant"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/how-to-choose-an-ai-consultant.html"
+  to = "/resources/how-to-choose-an-ai-consultant"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai"
+  to = "/ai-consulting"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-consultant"
+  to = "/ai-consulting"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-receptionist"
+  to = "/ai-agents"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-chatbots"
+  to = "/ai-agents"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/chatbots"
+  to = "/ai-agents"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-seo"
+  to = "/ai-search-visibility"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/geo"
+  to = "/ai-search-visibility"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/espanol"
+  to = "/es/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/#contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thanks"
+  to = "/thanks.html"
+  status = 200
+
+[[redirects]]
+  from = "/es/gracias"
+  to = "/es/gracias.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -158,10 +326,8 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# Clear any previously cached immutable launch assets on the homepage response.
-# Remove this short-term header after the current visual-polish round is confirmed.
 [[headers]]
-  for = "/"
+  for = "/llms.txt"
   [headers.values]
-    Clear-Site-Data = "\"cache\""
-    Cache-Control = "no-store"
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"

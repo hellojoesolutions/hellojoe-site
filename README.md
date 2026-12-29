@@ -17,13 +17,35 @@ Production-ready static launch build for **HelloJoe Business Solutions** (`hello
 
 ## Primary positioning
 
-**Get Found. Get Chosen. Get More Business.**
+**Less busywork. More business. With AI.**
 
-Starting prices:
+AI consulting and automation first (Dec 2026 rebuild), with the existing marketing services kept underneath.
+
+AI services (scoped per project, free first call):
+- AI Consulting / AI game plan — `/ai-consulting`
+- AI Automation — `/ai-automation`
+- AI Receptionist, Chatbots, Voice Agents — `/ai-agents`
+- AI Training — `/ai-training`
+- AI Search Visibility — `/ai-search-visibility`
+- Industry pages — `/ai-for-medical-practices`, `/ai-for-law-firms`
+- Spanish landing page — `/es/`
+
+Marketing starting prices (unchanged):
 - Get Found — $99/month
 - Social Media — $499/month
 - Websites — $1,250
 - Custom Apps / Systems — custom quote
+
+## Short lead forms
+
+Every short form on the site posts to the same Netlify form as the 10-minute intake (`hellojoe-lead`) and carries the same field names (unused ones as empty hidden inputs). Netlify keeps only one field list per form name, so every `hellojoe-lead` form must list the same fields or submissions lose data. One notification rule covers all leads. The hidden `services` value says which page and form the message came from. Shared pieces live in `assets/hj-ai.css` and `assets/hj-lead.js`.
+
+## AI search files
+
+- `llms.txt` — plain-language map of the business for AI assistants
+- `robots.txt` — search and AI crawlers explicitly allowed
+- `sitemap.xml` — all pages, with English/Spanish alternates
+- JSON-LD on every new page: ProfessionalService, Service, FAQPage, BreadcrumbList, Article
 
 ## Business information
 
