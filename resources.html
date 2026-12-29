@@ -9,16 +9,16 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .shell{width:min(calc(100% - 64px),var(--max));margin:auto}a{color:inherit}
 header{position:sticky;top:0;z-index:20;background:rgba(247,247,243,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.08)}
-.nav{height:74px;display:flex;justify-content:space-between;align-items:center;gap:30px}.logo{text-decoration:none;font-size:21px;font-weight:900;letter-spacing:-.05em}.logo span{color:var(--red)}.logo small{display:block;font-size:8px;letter-spacing:.18em;color:#777770}.cta{text-decoration:none;background:#171713;color:#fff;border-radius:999px;padding:13px 18px;font-size:13px;font-weight:760}
+.nav{height:74px;display:flex;justify-content:space-between;align-items:center;gap:30px}.logo{text-decoration:none;font-size:21px;font-weight:900;letter-spacing:-.05em}.logo span{color:var(--red)}.logo small{display:block;font-size:8px;letter-spacing:.18em;color:#66665f}.cta{text-decoration:none;background:#171713;color:#fff;border-radius:999px;padding:13px 18px;font-size:13px;font-weight:760}
 .hero{padding:100px 0 78px;border-bottom:1px solid var(--line);background:radial-gradient(700px 360px at 90% 5%,rgba(239,68,88,.08),transparent 60%),radial-gradient(650px 360px at 10% 90%,rgba(76,127,232,.08),transparent 60%)}
-.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#777770;margin-bottom:18px}.hero h1{font-size:clamp(60px,8vw,108px);line-height:.88;letter-spacing:-.07em;margin:0 0 24px}.hero h1 .red{color:var(--red)}.hero h1 .gold{color:var(--gold)}.hero p{max-width:760px;color:#60605a;font-size:19px;line-height:1.65}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#66665f;margin-bottom:18px}.hero h1{font-size:clamp(60px,8vw,108px);line-height:.88;letter-spacing:-.07em;margin:0 0 24px}.hero h1 .red{color:var(--red)}.hero h1 .gold{color:var(--gold)}.hero p{max-width:760px;color:#60605a;font-size:19px;line-height:1.65}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:72px 0}
 .card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:24px;background:#fff;padding:26px;min-height:280px;position:relative;overflow:hidden;transition:.22s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.07)}.tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#777770}.card h2{font-size:31px;line-height:1.04;letter-spacing:-.045em;margin:58px 0 16px;max-width:520px}.card p{margin:0;color:#666660;line-height:1.6;max-width:560px}.arrow{position:absolute;right:24px;top:24px;font-size:20px}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.07)}.tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#66665f}.card h2{font-size:31px;line-height:1.04;letter-spacing:-.045em;margin:58px 0 16px;max-width:520px}.card p{margin:0;color:#666660;line-height:1.6;max-width:560px}.arrow{position:absolute;right:24px;top:24px;font-size:20px}
 .card:nth-child(1){background:linear-gradient(150deg,#fff,#eef4ff)}.card:nth-child(2){background:linear-gradient(150deg,#fff,#f0f8f1)}.card:nth-child(3){background:linear-gradient(150deg,#fff,#fff4f3)}.card:nth-child(4){background:linear-gradient(150deg,#fff,#fff9e9)}.card:nth-child(5){background:linear-gradient(150deg,#fff,#f4f0ff)}.card:nth-child(6){background:linear-gradient(150deg,#fff,#eff9f9)}.card:nth-child(7){background:linear-gradient(150deg,#fff,#eef4ff)}.card:nth-child(8){background:linear-gradient(150deg,#fff,#f0f8f1)}.card:nth-child(9){background:linear-gradient(150deg,#fff,#fff4f3)}.card:nth-child(10){background:linear-gradient(150deg,#fff,#fff9e9)}
 .editorial{padding:82px 0;border-top:1px solid var(--line)}.editorial h2{font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:-.06em;margin:0 0 18px}.editorial p{color:#666660;line-height:1.7;max-width:760px}.ideas{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}.idea{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 13px;font-size:12px;color:#55554f}
 .final{padding:80px 0;background:#171713;color:#fff}.final-wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}.final h2{font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:-.055em;margin:0}.final p{color:#bdbab4;max-width:680px;line-height:1.6}.final .cta{background:#fff;color:#171713}
-footer{padding:28px 0;color:#777770;font-size:12px}.footer{display:flex;justify-content:space-between;gap:24px}
+footer{padding:28px 0;color:#66665f;font-size:12px}.footer{display:flex;justify-content:space-between;gap:24px}
 @media(max-width:800px){.shell{width:min(calc(100% - 32px),var(--max))}.grid{grid-template-columns:1fr}.final-wrap{grid-template-columns:1fr}.footer{flex-direction:column}.hero{padding:78px 0 58px}}
 </style>
 
@@ -33,8 +33,9 @@ footer{padding:28px 0;color:#777770;font-size:12px}.footer{display:flex;justify-
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
+<a class="hj-skip" href="#main">Skip to content</a>
 <header><div class="shell nav"><a class="logo" href="/">helloJoe<span>.</span><small>BUSINESS SOLUTIONS</small></a><a class="cta" href="/#contact">Book 10 minutes</a></div></header>
-<main>
+<main id="main">
 <section class="hero">
   <div class="shell">
     <div class="kicker">HelloJoe resource hub</div>
@@ -85,7 +86,8 @@ footer{padding:28px 0;color:#777770;font-size:12px}.footer{display:flex;justify-
 </section>
 </main>
 
-<section class="final"><div class="shell final-wrap"><div><h2>Have a question<br>we should answer?</h2><p>The best resource topics usually start as questions actual business owners ask us. Bring us yours.</p></div><a class="cta" href="/#contact">Book a quick 10-minute call</a></div></section>
-<footer><div class="shell footer"><span>helloJoe. Business Solutions</span><span>RGV / South Texas</span><span><a href="tel:+19568841418">956-884-1418</a> · <a href="mailto:joe@hellojoe.solutions">joe@hellojoe.solutions</a></span></div></footer>
+<section class="final" aria-label="Contact"><div class="shell final-wrap"><div><h2>Have a question<br>we should answer?</h2><p>The best resource topics usually start as questions actual business owners ask us. Bring us yours.</p></div><a class="cta" href="/#contact">Book a quick 10-minute call</a></div></section>
+<footer><div class="shell footer"><span>helloJoe. Business Solutions</span><span>RGV / South Texas</span><span><a href="tel:+19568841418">956-884-1418</a> · <a href="mailto:joe@hellojoe.solutions">joe@hellojoe.solutions</a></span></div><p class="hj-legal"><span>helloJoe Business Solutions · McAllen, Texas</span> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/cookies">Cookies</a> <a href="/privacy#your-data">Delete my data</a> <a href="/accessibility">Accessibility</a></p></footer>
+<script src="/assets/hj-assistant.js" defer></script>
 </body>
 </html>

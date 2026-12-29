@@ -22,6 +22,8 @@ Key facts:
 - [AI Training for Teams](https://hellojoe.solutions/ai-training): Hands-on training on tools such as ChatGPT, Claude, Copilot, and Gemini using the team's real work, plus a prompt library and AI use policy.
 - [AI Search Visibility](https://hellojoe.solutions/ai-search-visibility): Fundamentals-first work to help Google, ChatGPT, Gemini, and Perplexity find, understand, and cite a business.
 
+- [AI Quiz: What could AI take off your plate?](https://hellojoe.solutions/ai-quiz): A free 2-minute quiz that suggests the top three places a business could start with AI.
+
 ## Industries
 
 - [AI for Medical Practices](https://hellojoe.solutions/ai-for-medical-practices): Administrative AI for clinics: calls, reminders, recall outreach, intake, and reporting, with patient privacy first.
