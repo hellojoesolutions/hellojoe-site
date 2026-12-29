@@ -3423,14 +3423,19 @@ h2{
 <section class="opening-search" id="openingSearch">
   <div class="opening-sticky">
     <div class="opening-inner">
-      <div class="opening-kicker opening-kicker-display">AI IS ALREADY CHANGING BUSINESS.</div>
+      <div class="opening-kicker opening-kicker-display">YOU’VE HEARD OF THE AI TOOLS.</div>
       <h2 class="opening-title">
-        <span class="small opening-question-line">The question is,</span>
-        <span class="red big opening-main-line">are you using it?</span>
+        <span class="small opening-question-line">We make them</span>
+        <span class="red big opening-main-line">work for you.</span>
       </h2>
-      <div class="opening-searchbar">
-        <div class="opening-g" aria-hidden="true">AI</div>
+      <div class="opening-searchbar hj-prompt" id="hjPrompt" aria-hidden="true">
+        <div class="hj-model"><i></i><span id="hjModel">ChatGPT</span></div>
         <div class="opening-query"><span id="openingTyped"></span><span class="opening-cursor"></span></div>
+        <div class="hj-done">✓</div>
+      </div>
+      <div class="hj-tools">
+        <p class="hj-tools-label">We set up, connect, and train your team on</p>
+        <ul class="hj-tools-row" id="hjTools" aria-label="AI tools helloJoe works with"><li class="hj-tool on"><i aria-hidden="true"></i>ChatGPT</li><li class="hj-tool"><i aria-hidden="true"></i>Claude</li><li class="hj-tool"><i aria-hidden="true"></i>Gemini</li><li class="hj-tool"><i aria-hidden="true"></i>Copilot</li><li class="hj-tool"><i aria-hidden="true"></i>Grok</li><li class="hj-tool"><i aria-hidden="true"></i>Meta Muse</li><li class="hj-tool"><i aria-hidden="true"></i>Perplexity</li><li class="hj-tool more">+ whatever comes next</li></ul>
       </div>
       <div class="opening-cta-row">
         <button class="opening-primary-cta js-open">Get my free AI game plan →</button>
@@ -4149,6 +4154,7 @@ h2{
     </ul></div>
   </div>
   <div class="hj-foot-base"><span>© 2026 helloJoe Business Solutions</span><span>Made in the Rio Grande Valley, Texas.</span></div>
+  <p class="hj-foot-tm">ChatGPT, Claude, Gemini, Copilot, Grok, Meta Muse, Perplexity and other product names are trademarks of their owners. helloJoe is independent and is not affiliated with or endorsed by them.</p>
 </div></footer>
 <button class="mobile-cta js-open">Get my free AI game plan →</button>
 
@@ -4406,16 +4412,25 @@ ${val('leadContext')}`
 /* Opening search typing */
 const openingTyped=document.getElementById('openingTyped');
 const openingQueries=[
-  'how can AI help my small business',
-  'AI consultant near me',
-  'AI receptionist for my front desk',
-  'automate customer follow-up with AI',
-  'AI training for my staff in McAllen',
-  'how do I show up in ChatGPT',
-  'AI automation for a medical office',
-  'AI consulting in the Rio Grande Valley',
-  'what should my business automate first'
+  'Draft replies to my new Google reviews',
+  'Follow up on every open quote',
+  'Answer after-hours questions in Spanish',
+  'Turn this intake form into a record',
+  'Build my Monday leads report',
+  'Summarize today’s missed calls'
 ];
+const hjModelEl=document.getElementById('hjModel');
+const hjPromptEl=document.getElementById('hjPrompt');
+const hjToolEls=[...document.querySelectorAll('#hjTools .hj-tool:not(.more)')];
+let hjModelIndex=0;
+function hjSetModel(){
+  if(!hjToolEls.length||!hjModelEl)return;
+  hjModelIndex=(hjModelIndex+1)%hjToolEls.length;
+  hjToolEls.forEach((el,i)=>el.classList.toggle('on',i===hjModelIndex));
+  hjModelEl.classList.add('swap');
+  setTimeout(()=>{hjModelEl.textContent=hjToolEls[hjModelIndex].textContent;hjModelEl.classList.remove('swap')},160);
+}
+function hjDone(on){if(hjPromptEl)hjPromptEl.classList.toggle('done',on)}
 let oq=0,oc=0,odeleting=false,olast=0,opause=0;
 function animateOpening(ts){
   if(!openingTyped){requestAnimationFrame(animateOpening);return}
@@ -4426,11 +4441,11 @@ function animateOpening(ts){
     if(!odeleting){
       oc++;
       openingTyped.textContent=phrase.slice(0,oc);
-      if(oc>=phrase.length){odeleting=true;opause=ts+1200}
+      if(oc>=phrase.length){odeleting=true;opause=ts+1700;hjDone(true)}
     }else{
-      oc--;
+      oc--;hjDone(false);
       openingTyped.textContent=phrase.slice(0,oc);
-      if(oc<=0){odeleting=false;oq=(oq+1)%openingQueries.length;opause=ts+260}
+      if(oc<=0){odeleting=false;oq=(oq+1)%openingQueries.length;hjSetModel();opause=ts+320}
     }
     olast=ts;
   }
