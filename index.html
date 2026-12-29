@@ -3422,7 +3422,7 @@ h2{
 <main id="top">
 <section class="opening-search" id="openingSearch">
   <div class="opening-sticky">
-    <div class="hj-float" aria-hidden="true"><span class="hj-fl hj-fl1"><b><i></i>ChatGPT</b></span><span class="hj-fl hj-fl2"><b><i></i>Claude</b></span><span class="hj-fl hj-fl3"><b><i></i>Gemini</b></span><span class="hj-fl hj-fl4"><b><i></i>Copilot</b></span><span class="hj-fl hj-fl5"><b><i></i>Grok</b></span></div>
+    <div class="hj-float" aria-hidden="true"><svg class="hj-sprite" width="0" height="0" focusable="false"><symbol id="hj-i-chat" viewBox="0 0 24 24"><path d="M5 6h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-7l-4 3.5V16H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></symbol><symbol id="hj-i-wave" viewBox="0 0 24 24"><path d="M5 10v4M8.5 7v10M12 4.5v15M15.5 8v8M19 10.5v3"/></symbol><symbol id="hj-i-nodes" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="12" cy="17.5" r="2.2"/><path d="M8.2 7.2l7.6.6M7.1 9l3.7 6.6M16.8 9.9l-3.6 5.7"/></symbol><symbol id="hj-i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H11l-1 7.5 7.5-10.5H12L13 3Z"/></symbol><symbol id="hj-i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></symbol><symbol id="hj-i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 12.3h.01M14.5 12.3h.01M9.5 15.2h5"/></symbol><symbol id="hj-i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15M7.5 16v-4M12 16V7M16.5 16V9.5"/></symbol><symbol id="hj-i-calendar" viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13.5" rx="2.5"/><path d="M8.5 4v3.5M15.5 4v3.5M4.5 10.5h15M9.3 14.9l1.9 1.9 3.6-3.7"/></symbol><symbol id="hj-i-doc" viewBox="0 0 24 24"><path d="M7.5 3.5h6l4 4V19a1.5 1.5 0 0 1-1.5 1.5H7.5A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M13.5 3.5V8h4M9 12.5h6M9 16h4"/></symbol><symbol id="hj-i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol></svg><span class="hj-fl hj-fl1"><b class="hj-tile hj-c0"><svg viewBox="0 0 24 24"><use href="#hj-i-chat"/></svg></b></span><span class="hj-fl hj-fl2"><b class="hj-tile hj-c1"><svg viewBox="0 0 24 24"><use href="#hj-i-wave"/></svg></b></span><span class="hj-fl hj-fl3"><b class="hj-tile hj-c2"><svg viewBox="0 0 24 24"><use href="#hj-i-nodes"/></svg></b></span><span class="hj-fl hj-fl4"><b class="hj-tile hj-c3"><svg viewBox="0 0 24 24"><use href="#hj-i-bolt"/></svg></b></span><span class="hj-fl hj-fl5"><b class="hj-tile hj-c4"><svg viewBox="0 0 24 24"><use href="#hj-i-chip"/></svg></b></span><span class="hj-fl hj-fl6"><b class="hj-tile hj-c5"><svg viewBox="0 0 24 24"><use href="#hj-i-robot"/></svg></b></span></div>
     <div class="opening-inner">
       <div class="opening-kicker opening-kicker-display">YOU’VE HEARD OF THE AI TOOLS.</div>
       <h2 class="opening-title">
@@ -4419,6 +4419,24 @@ const openingQueries=[
 ];
 const hjPromptEl=document.getElementById('hjPrompt');
 function hjDone(on){if(hjPromptEl)hjPromptEl.classList.toggle('done',on)}
+/* Floating AI icons: one hops at a time and flips to a new icon mid-air */
+const hjTiles=[...document.querySelectorAll('.hj-tile')];
+const hjIconNames=['chat', 'wave', 'nodes', 'bolt', 'chip', 'robot', 'chart', 'calendar', 'doc', 'search'];
+const hjHopOrder=[0,3,1,4,2,5];
+let hjNextIcon=hjTiles.length,hjTurn=0;
+function hjHopOne(){
+  if(!hjTiles.length||document.hidden)return;
+  const tile=hjTiles[hjHopOrder[hjTurn%hjHopOrder.length]];hjTurn++;
+  if(!tile)return;
+  tile.classList.remove('hop');void tile.offsetWidth;tile.classList.add('hop');
+  setTimeout(()=>{
+    const k=hjNextIcon++%hjIconNames.length;
+    const use=tile.querySelector('use');
+    if(use)use.setAttribute('href','#hj-i-'+hjIconNames[k]);
+    tile.className='hj-tile hop hj-c'+(k%6);
+  },430);
+}
+if(hjTiles.length&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(hjHopOne,1150);
 let oq=0,oc=0,odeleting=false,olast=0,opause=0;
 function animateOpening(ts){
   if(!openingTyped){requestAnimationFrame(animateOpening);return}
