@@ -409,3 +409,21 @@ body:has(.twocol) .related{margin-top:20px!important}
     padding-top:12px!important;
   }
 }
+
+/* ---------- Legal links, form consent, AI assistant launcher (Dec 2026) ---------- */
+.hj-legal{margin:14px auto 0;padding:0 20px;max-width:1240px;font-size:13px;line-height:2;color:inherit;display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:center;text-align:center}
+.hj-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer.hj-legal-only{padding:26px 0 34px;color:inherit;background:transparent}
+.hj-form p.hj-form-consent,.lead-consent{font-size:12.5px;line-height:1.55;color:#55554f;margin:10px 0 0;text-align:left}
+.hj-form p.hj-form-consent a,.lead-consent a{color:#171713;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.hj-ai-launch{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;color:#fff;background:#111;border:2px solid #fff;border-radius:999px;padding:13px 18px 13px 15px;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.26);transition:transform .18s}
+.hj-ai-launch:hover{transform:translateY(-2px)}
+.hj-ai-launch[disabled]{cursor:progress;opacity:.92}
+.hj-ai-launch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hj-ai-launch[hidden]{display:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1f6feb;outline-offset:3px;border-radius:6px}
+.hj-ai-s{display:none}
+@media(max-width:620px){.hj-ai-launch{right:12px;bottom:12px;font-size:14px;padding:11px 14px 11px 12px}.hj-ai-launch:not(.hj-ai-err) .hj-ai-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hj-ai-launch:not(.hj-ai-err) .hj-ai-s{display:inline}}
+@media print{.hj-ai-launch{display:none}}
+.hj-skip{position:absolute;left:12px;top:-60px;z-index:200;background:#111;color:#fff;font-weight:800;font-size:15px;padding:12px 16px;border-radius:10px;text-decoration:none;transition:top .15s}
+.hj-skip:focus{top:12px}
