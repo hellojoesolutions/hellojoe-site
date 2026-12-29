@@ -3451,7 +3451,7 @@ h2{
         <div class="hero-copy">
           <div class="eyebrow">AI Consulting · Automation · Marketing · McAllen + RGV</div>
           <h1>LESS BUSYWORK.<br><span class="trust-red">MORE BUSINESS.</span><br><span class="accent">WITH AI.</span></h1>
-          <p class="lede">helloJoe is an AI consulting and automation company in McAllen, serving businesses across the Rio Grande Valley. We find the work that is eating your week, put AI on it, train your team to use it, and keep the marketing going that brings customers in. Plain English, in English or Spanish.</p>
+          <p class="lede">We take the heavy, repetitive work off your plate and make your business run more efficiently with AI. helloJoe is an AI consulting and automation company in McAllen, serving businesses across the Rio Grande Valley. We set it up, train your team, and keep the marketing going that brings customers in. In English or Spanish.</p>
           <div class="hero-actions">
             <button class="cta js-open">Get my free AI game plan</button>
             <a class="cta dark" href="#ai-services">See what AI can do</a>
@@ -3459,53 +3459,15 @@ h2{
           <div class="micro"><span class="dot"></span> Free 10-minute call · No tech talk · Start with one task, not a giant project.</div>
         </div>
 
-        <div class="lead-funnel-stage" id="leadFunnelStage" aria-label="Animated example of AI handling everyday business tasks">
-          <div class="google-funnel-card" id="googleFunnelCard">
+        <div class="lead-funnel-stage" id="leadFunnelStage" aria-label="The repetitive work helloJoe takes off your plate with AI">
+          <div class="google-funnel-card hj-work" id="googleFunnelCard">
             <div class="gf-topline">
-              <span>AI AT WORK · EXAMPLES</span>
-              <span class="gf-status">ACTIVE</span>
+              <span>WHAT WE TAKE OFF YOUR PLATE</span>
+              <span class="gf-status">AI ON</span>
             </div>
-
-            <div class="gf-search" id="gfSearchBox">
-              <div class="gf-g" aria-hidden="true">AI</div>
-              <div class="gf-query-wrap">
-                <span class="gf-query" id="heroSearchTyped"></span>
-                <span class="gf-cursor"></span>
-              </div>
-              <div class="gf-enter" id="heroEnter">handled</div>
-            </div>
-
-            <div class="gf-result" id="heroResultCard">
-              <div class="gf-result-label">WHAT AI DID</div>
-              <div class="gf-result-main">
-                <div class="gf-badge">HJ</div>
-                <div class="gf-result-copy">
-                  <h4 id="heroBizName">Answered and booked</h4>
-                  <p id="heroBizMeta">AI receptionist · Tue 10:00 AM, confirmed by text</p>
-                </div>
-              </div>
-              <div class="gf-stars-row">
-                <span class="gf-stars" aria-hidden="true">●</span>
-                <span class="gf-rating">Example workflow, not a client result</span>
-              </div>
-              <div class="gf-actions">
-                <span>Answer</span><span>Book</span><span>Follow up</span>
-              </div>
-            </div>
-
-            <div class="gf-review" id="heroReviewCard">
-              <div class="gf-review-stars" style="font-size:10px;letter-spacing:.16em;color:#77776f">BEFORE → AFTER</div>
-              <p id="heroReviewText">Before: voicemail and a callback the next day. After: booked while you were closed.</p>
-              <span id="heroReviewer"></span>
-            </div>
-
-            <div class="gf-client-strip">
-              <span>Missed calls</span>
-              <span>Quote follow-up</span>
-              <span>Review replies</span>
-              <span>Intake forms</span>
-              <span>Weekly reports</span>
-            </div>
+            <p class="hj-work-title">Your busywork, <span>handled.</span></p>
+            <ul class="hj-work-list" id="hjWorkList"><li><i class="hj-wi hj-c0"><svg viewBox="0 0 24 24"><use href="#hj-i-chat"/></svg></i><div><b>Calls and messages answered</b><small>Day or night, in English and Spanish</small></div><em>✓</em></li><li><i class="hj-wi hj-c1"><svg viewBox="0 0 24 24"><use href="#hj-i-calendar"/></svg></i><div><b>Appointments booked</b><small>Confirmed by text, no phone tag</small></div><em>✓</em></li><li><i class="hj-wi hj-c3"><svg viewBox="0 0 24 24"><use href="#hj-i-bolt"/></svg></i><div><b>Leads and quotes followed up</b><small>Nobody slips through the cracks</small></div><em>✓</em></li><li><i class="hj-wi hj-c2"><svg viewBox="0 0 24 24"><use href="#hj-i-doc"/></svg></i><div><b>Forms and paperwork entered</b><small>No more retyping</small></div><em>✓</em></li><li><i class="hj-wi hj-c4"><svg viewBox="0 0 24 24"><use href="#hj-i-chart"/></svg></i><div><b>Reports sent every week</b><small>Your numbers in plain English</small></div><em>✓</em></li></ul>
+            <p class="hj-work-foot">You run the business. AI handles the repetitive part.</p>
           </div>
 
           <div class="strategy-explosion" id="strategyExplosion" aria-hidden="true">
@@ -4470,13 +4432,7 @@ const heroEnter=document.getElementById('heroEnter');
 const heroResultCard=document.getElementById('heroResultCard');
 const heroReviewCard=document.getElementById('heroReviewCard');
 
-const heroBusinesses=[
-  {query:'Missed call · 9:42 PM',name:'Answered and booked',meta:'AI receptionist · Tue 10:00 AM, confirmed by text',review:'Before: voicemail and a callback the next day. After: booked while you were closed.',reviewer:''},
-  {query:'New quote request',name:'Quote drafted for approval',meta:'AI automation · waiting in your inbox',review:'Before: quotes went out when someone had time. After: a draft is ready for your OK in minutes.',reviewer:''},
-  {query:'New 5-star review',name:'Reply written in your voice',meta:'AI assistant · you approve, it posts',review:'Before: reviews sat unanswered for weeks. After: every review gets a reply the same day.',reviewer:''},
-  {query:'New intake form',name:'Entered and routed',meta:'AI automation · no retyping',review:'Before: staff retyped every form. After: the details land where they belong, checked by a person.',reviewer:''},
-  {query:'Monday · 7:00 AM',name:'Weekly report sent',meta:'AI reporting · calls, leads, bookings',review:'Before: nobody had time to pull the numbers. After: a plain-English summary every Monday.',reviewer:''}
-];
+const heroBusinesses=[{query:'',name:'',meta:'',review:'',reviewer:''}];
 let hi=0,hc=0,hd=false,hlast=0,hpause=0;
 function setHeroBusiness(index){
   const item=heroBusinesses[index];
@@ -4507,7 +4463,22 @@ function animateHero(ts){
   }
   requestAnimationFrame(animateHero);
 }
-setHeroBusiness(0);requestAnimationFrame(animateHero);
+/* Hero card: the task list gets checked off one by one */
+const hjWork=[...document.querySelectorAll('#hjWorkList li')];
+let hjWorkStep=0;
+function hjWorkTick(){
+  if(!hjWork.length)return;
+  if(hjWorkStep<hjWork.length){
+    hjWork[hjWorkStep].classList.remove('wait');hjWorkStep++;
+    setTimeout(hjWorkTick,hjWorkStep===hjWork.length?3400:900);
+  }else{
+    hjWork.forEach(li=>li.classList.add('wait'));hjWorkStep=0;
+    setTimeout(hjWorkTick,800);
+  }
+}
+if(hjWork.length&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  hjWork.forEach(li=>li.classList.add('wait'));setTimeout(hjWorkTick,700);
+}
 
 
 /* Two-state hero scroll */
